@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://ajabhutatman.github.io/aja-bhutatman/book.html">
+<meta property="og:url" content="https://ajabhutatman.github.io/aja-bhutatman/book.html">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Tarot Reading or Healing Session · Aja Bhūtātman</title>
+<meta name="description" content="Book a tarot reading, reiki healing, crystal healing, crystal placement or energy check online or in person with Aja Bhūtātman.">
+<meta property="og:title" content="Book a Tarot Reading or Healing Session · Aja Bhūtātman">
+<meta property="og:description" content="Book a tarot reading, reiki healing, crystal healing, crystal placement or energy check online or in person with Aja Bhūtātman.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=49">
+</head>
+<body>
+<header class="top"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Offerings</a><a href="guidelines.html">Guidelines</a><a href="book.html" aria-current="page">Book</a><a href="contact.html">Contact</a></header>
+<main>
+<section class="sec" id="book">
+<h2>Book Your Session</h2>
+<p class="note">All sessions carry mindful energy exchange—details will be shared once your booking request is submitted.</p>
+<div id="soon" hidden>
+<p class="note">Online booking opens very soon. For now, please book on WhatsApp.</p>
+<a class="btn cta" href="https://wa.me/917984634553" target="_blank" rel="noopener">Book on WhatsApp</a>
+</div>
+<form id="f" novalidate>
+<ol class="steps" aria-label="Booking steps"><li id="st1" class="on"><svg class="mn" viewBox="0 0 24 24" aria-hidden="true"><circle class="rim" cx="12" cy="12" r="10"/><path class="lit" d="M12 2A10 10 0 0 1 12 22A5.5 10 0 0 0 12 2Z"/></svg><span>Offering</span></li><li id="st2"><svg class="mn" viewBox="0 0 24 24" aria-hidden="true"><circle class="rim" cx="12" cy="12" r="10"/><path class="lit" d="M12 2A10 10 0 0 1 12 22Z"/></svg><span>Details</span></li><li id="st3"><svg class="mn" viewBox="0 0 24 24" aria-hidden="true"><circle class="rim" cx="12" cy="12" r="10"/><path class="lit" d="M12 2A10 10 0 0 1 12 22A5.5 10 0 0 1 12 2Z"/></svg><span>Time</span></li><li id="st4"><svg class="mn" viewBox="0 0 24 24" aria-hidden="true"><circle class="rim" cx="12" cy="12" r="10"/><path class="lit" d="M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2Z"/></svg><span>Confirm</span></li></ol>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+<div class="panel" id="p1">
+<p>Choose one or more offerings.</p>
+<div class="checks"><label class="chk"><input type="checkbox" name="svc" value="tarot"><div><b>Tarot Reading</b><span>Online (Zoom) or in person</span></div></label><label class="chk"><input type="checkbox" name="svc" value="reiki"><div><b>Reiki Healing</b><span>In person</span></div></label><label class="chk"><input type="checkbox" name="svc" value="crystal-healing"><div><b>Crystal Healing</b><span>In person</span></div></label><label class="chk"><input type="checkbox" name="svc" value="crystal-placement"><div><b>Crystal Placement</b><span>In person</span></div></label><label class="chk"><input type="checkbox" name="svc" value="energy-check"><div><b>Energy Check</b><span>In person</span></div></label></div>
+<div class="nav2"><button class="btn" type="button" id="next1">Next</button></div>
+</div>
+
+<div class="panel" id="p2" hidden>
+<p>Fields marked * are mandatory.</p>
+<fieldset class="whofor"><legend>Who is this session for?</legend><label class="chk"><input type="radio" name="forWhom" value="Myself" checked><div><b>Myself</b></div></label><label class="chk"><input type="radio" name="forWhom" value="Someone else"><div><b>Someone else</b></div></label></fieldset>
+<div id="bkbox" hidden><label>Your name (you are booking) *<input name="Booker" id="booker" autocomplete="name" maxlength="60"></label>
+<label>Their relationship to you *<select name="Relationship" id="rel"><option value="">Select</option><option>Mother</option><option>Father</option><option>Spouse / Partner</option><option>Child</option><option>Sibling</option><option>Friend</option><option>Other</option></select></label>
+<label id="relOtherBox" hidden>Please specify the relationship *<input name="RelationshipOther" id="relOther" maxlength="40" autocomplete="off" placeholder="e.g. Cousin, Neighbour, Colleague"></label>
+<label>Their mobile number *<input name="TheirPhone" id="theirPhone" type="tel" maxlength="20" autocomplete="off" placeholder="With country code, e.g. +91 98765 43210"></label>
+<fieldset class="whofor" style="margin-top:16px"><legend>Would you like them to receive the booking details (date and time)? *</legend><label class="chk"><input type="radio" name="shareThem" value="Yes"><div><b>Yes</b></div></label><label class="chk"><input type="radio" name="shareThem" value="No" checked><div><b>No</b></div></label></fieldset>
+<label id="theirMailBox" hidden>Their email *<input name="TheirEmail" id="theirEmail" type="email" maxlength="120" autocomplete="off" placeholder="Booking details will be sent here too"></label>
+<p class="note">The reading is based on their birth details, so please enter those below. Your email and phone are where we send confirmations.</p></div>
+<label><span id="nmlab">Name *</span><input name="Name" autocomplete="name" required></label>
+<label>Date of birth *<span class="tob3 dob3"><select id="dobD" aria-label="Day"><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select><select id="dobM" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="dobY" aria-label="Year"><option value="">Year</option></select></span><input name="Date of birth" id="dob" type="hidden" min="1930-01-01" required></label>
+<small id="dobhint" class="sm"></small>
+<label>Time of birth *<span class="tob3"><select id="tobH" aria-label="Hour"><option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><select id="tobM" aria-label="Minute"><option value="">Min</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option></select><select id="tobP" aria-label="AM or PM"><option value="AM">AM</option><option value="PM">PM</option></select><button type="button" class="clkb" id="clkBtn" aria-label="Open clock" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></button></span><input name="Time of birth" id="tob" type="hidden" required></label><div id="clk" class="clk" hidden role="dialog" aria-label="Pick time of birth"><div class="clkt"><button type="button" id="clkH">--</button><span>:</span><button type="button" id="clkM">--</button><div class="ampm"><button type="button" id="clkAM">AM</button><button type="button" id="clkPM">PM</button></div></div><div class="clkf" id="clkFace"><i class="clkhand" id="clkHand"></i></div><p class="sm" style="text-align:center">Tap the hour, then the minute. Or use the boxes above.</p></div>
+<label>Place of birth * (pick the nearest big city)<input name="Place of birth" id="pob" autocomplete="off" maxlength="80" placeholder="Start typing your birth city" required></label>
+<div id="pobl"></div>
+<div id="signs" hidden></div>
+<label>Email *<input name="Email" id="email" type="email" autocomplete="email" required></label>
+<label>Country *<select name="Country" id="country" required></select></label>
+<div id="cbox"></div>
+<label>State / Province *<span id="stbox"></span></label>
+<div id="stother"></div>
+<label>City *<span id="citybox"></span></label>
+<div id="otherbox"></div>
+<label>Area (optional)<input name="Area" maxlength="80"></label>
+<label for="phone">Phone number *</label>
+<div class="ph"><select id="code" aria-label="Country code"></select><input name="Number" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required></div>
+<small id="hint"></small>
+<div id="areawrap"><label>Question area (for tarot)<select name="Question area" id="area"><option>Love</option><option>Career</option><option>Money</option><option>Family</option><option>Other</option></select></label>
+<div id="areabox"></div></div>
+<div class="nav2"><button class="btn alt" type="button" id="back2">Back</button><button class="btn" type="button" id="next2">Next</button></div>
+</div>
+
+<div class="panel" id="p3" hidden>
+<p>Choose your mode, date and time for each offering.</p>
+<div id="cards"></div>
+<div class="nav2"><button class="btn alt" type="button" id="back3">Back</button><button class="btn" type="button" id="next3">Next</button></div>
+</div>
+
+<div class="panel" id="p4" hidden>
+<h3>Your booking</h3>
+<div class="sum" id="sum"></div>
+<div class="sum" id="pricebox" hidden></div>
+<div id="altbox" hidden></div>
+<p id="offnote" class="info" hidden>Offline terms accepted. <a href="offline-terms.html" target="_blank" rel="noopener">Read them again</a>.</p>
+<h3>Please read before booking</h3>
+<ol class="gl">
+<li>All sessions are <strong>paid</strong>. Tarot readings are at least 30 minutes. Healing sessions are 45 minutes.</li>
+<li>Extra time is in 15-minute steps and depends on availability. The session continues only after the extra payment is received.</li>
+<li>Payment in advance confirms your slot.</li>
+<li>Please join on time. Late joining may reduce your session time.</li>
+<li>Kindly book your session <strong>in advance</strong>. We are unable to accommodate same-day sessions.</li>
+<li>Fees are non-refundable.</li>
+<li>Aja Bhūtātman may decline or reschedule a booking if needed.</li>
+<li>Keep your main questions ready.</li>
+</ol>
+<label class="agree"><input type="checkbox" id="ok"> <span>I have read and agree to these instructions.</span></label>
+<label class="agree"><input type="checkbox" id="ok2"> <span>I give permission to download the Reading Guidelines PDF to my device. *</span></label>
+<div class="nav2"><button class="btn alt" type="button" id="back4">Back</button><button class="btn" type="submit" id="send">Submit booking request</button></div>
+</div>
+<p id="err" role="alert"></p>
+</form>
+<dialog id="tc"><h2>Offline session terms</h2>
+<ol class="gl">
+<li>The session takes place at a place arranged by the jignasu.</li>
+<li>Travel and any other expenses are kindly borne by the jignasu.</li>
+<li>We request a quiet, peaceful space, free from crowds, for the session.</li>
+<li>Every request is reviewed with care. At times we may be unable to accept a booking, and we will let you know respectfully.</li>
+</ol>
+<div class="nav2"><button class="btn alt" type="button" id="tcNo">Go back</button><button class="btn" type="button" id="tcYes">I agree</button></div>
+</dialog>
+</section>
+<p class="foot"><span class="c">©</span> Aja Bhūtātman · Ancient wisdom, modern clarity<br><small style="font-size:12px;opacity:.8">Original artwork. Not to be copied, shared or used for AI training.</small></p>
+</main>
+<script src="config.js"></script>
+<script src="geodata.js"></script>
+<script src="places.js"></script>
+<script src="form.js?v=52"></script>
+
+<script src="site.js?v=32"></script>
+<script src="menu.js?v=32"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* Contact (Let's talk) + Voices of Jignasu */
+.talk{display:grid;gap:18px;grid-template-columns:1fr}
+.tk-l{background:#e1e7f1;border-radius:22px;padding:clamp(18px,4vw,34px)}
+.tk-l h2{margin-top:0}
+.tk-r{padding:clamp(6px,2vw,18px)}
+.tk-r h3{margin:0 0 10px;font-size:24px}
+.tk-r a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.tk-r a b{font-weight:500}.tk-r a span{color:var(--deep);font-size:14px;word-break:break-all;text-align:right}
+@media(min-width:800px){.talk{grid-template-columns:1.25fr 1fr;gap:34px;align-items:start}}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.msg{min-height:1.2em;margin:10px 0 0;font-size:14px}.msg.bad{color:#3d5a8d}
+.done{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-top:14px}
+.lead{margin-top:0}
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1200px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.vc{margin:0;background:#fff;border:1px solid var(--lav);border-radius:18px;padding:18px}
+.vc blockquote{margin:0 0 10px;font-style:italic;font-size:18px;line-height:1.5}
+.vc figcaption{font-size:14px;color:var(--gold)}.vc figcaption span{color:var(--ink);opacity:.7}
+.vform{max-width:640px}.vform .chk{display:flex;gap:10px;align-items:flex-start}.vform .chk input{width:auto;margin-top:4px}
+label small{opacity:.7}
+
+.faq{margin-top:clamp(26px,5vw,48px)}
+.faq h2{text-align:center}
+.faq details{background:#fff;border:1px solid var(--lav);border-radius:16px;margin:10px auto;max-width:860px}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--deep);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 18px 18px;line-height:1.6}
+.talk,.talk *{box-sizing:border-box}
+.talk{width:100%;max-width:100%}
+.tk-l,.tk-r{min-width:0}
+.tk-l input:not(.hp),.tk-l textarea{max-width:100%}
+.tk-r a{flex-wrap:wrap}
+.hp{display:block}
+
+.vc{position:relative;padding-top:12px}
+.vc .q{display:block;font:600 56px/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);height:34px}
+.vc figcaption b{display:block;font:500 22px "Cormorant Garamond",Georgia,serif;color:var(--deep);border-top:1px solid var(--line);padding-top:12px}
+.vc figcaption span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:2px;opacity:1}
+.vc.ghost{opacity:.75}.vc.ghost blockquote{font-style:normal}
+
+/* FAQ in right column of Contact */
+.tk-r.faq{padding:0;margin-top:0!important}
+.tk-r.faq h3{margin:0 0 12px;font-size:26px;line-height:1.15;text-align:left}
+.tk-r.faq details{margin:0 0 10px;max-width:none}
+.tk-r.faq summary{padding:14px 16px;font-size:16px}
+.tk-r.faq details p{padding:0 16px 16px;font-size:15px}
+.tk-r.faq a{display:inline}
+/* Voices: text left, illustration right */
+.vwrap{display:grid;grid-template-columns:1fr;gap:20px}
+.vleft{min-width:0}
+.vright{display:none}
+.vright img{display:block;width:100%;height:auto;opacity:.85}
+@media(min-width:900px){
+ .vwrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,70px);align-items:start}
+ .vright{display:block;position:sticky;top:90px;padding-top:30px;max-width:520px;justify-self:center;width:100%}
+ .vgrid{grid-template-columns:1fr!important}
+}
+.vleft h2{text-align:left}@media(max-width:899px){.vleft h2{text-align:center}}
+
+.rq{color:#3d5a8d;font-weight:500}
+@media(min-width:900px){body.novm::before{display:none!important}
+ .vleft{position:relative}
+ .vleft::before{content:"";display:block;position:sticky;top:calc(50vh - 220px);height:440px;margin-bottom:-440px;background:url(watermark.png) center/min(100%,440px) no-repeat;opacity:.01;pointer-events:none;z-index:0}
+ .vleft>*{position:relative;z-index:1}}
+.follow{margin-top:28px}
+.follow h3{margin:0 0 6px;font-size:26px;text-align:left}
+.follow a{display:flex;align-items:center;gap:14px;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.follow a i{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--deep)}
+.follow a i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.follow a b{font-weight:500;font-size:17px;flex:1}
+.follow a em{font-style:normal;color:var(--gold);transition:transform .2s}
+.follow a:hover em{transform:translateX(4px)}
+.follow a:hover i{background:var(--deep);color:#fff}
+.tk-r.faq .follow a{display:flex;align-items:center;gap:14px;padding:12px 6px}
+.tk-r.faq .follow{margin-top:30px}
+.tk-r.faq .follow h3{margin-bottom:10px}
+/* time of birth: plain Hour / Minute / AM-PM boxes, no clock face */
+.clkb,.clk{display:none!important}
+.tob3{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tob3 select{width:100%;min-width:0;font-size:17px;padding:14px 12px}
+.by{display:block;margin-top:8px;font-style:normal;font-size:14px;letter-spacing:.06em;color:var(--gold)}
+.ah{margin:26px 0 4px;font-size:26px}
+.abtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.abtn .btn{width:auto;padding:12px 20px;display:inline-block;text-decoration:none}

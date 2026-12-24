@@ -235,6 +235,6 @@ ol.steps li.done::after{border-top:2px solid #849fc8}
 .rqn{font-size:13px;margin:6px 0 0}
 /* final palette: ice blue, silver, ivory, soft blue text */
 :root{--ink:#3B4F73}
-body{background:#F5EFEB}
+body{background:#EAF3FC}
 .btn{background:linear-gradient(180deg,#E2EFFB,#CFE4F6);color:#3B4F73;border:1px solid #fff;box-shadow:0 6px 16px #a9c9e955}
 .btn.alt{background:rgba(255,255,255,.55);color:#3B4F73;border:1px solid #B6D1EA;box-shadow:none}

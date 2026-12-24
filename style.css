@@ -233,3 +233,8 @@ ol.steps li.done::after{border-top:2px solid #849fc8}
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin:8px 0 2px;color:#525967}.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .lg-a{background:#e6ebf4}.lg-s{background:#d6deeb}.lg-t{background:#f6c9c9}.lg-r{background:#cfd9e8}
 .rqn{font-size:13px;margin:6px 0 0}
+/* final palette: ice blue, silver, ivory, soft blue text */
+:root{--ink:#3B4F73}
+body{background:#F5EFEB}
+.btn{background:linear-gradient(180deg,#E2EFFB,#CFE4F6);color:#3B4F73;border:1px solid #fff;box-shadow:0 6px 16px #a9c9e955}
+.btn.alt{background:rgba(255,255,255,.55);color:#3B4F73;border:1px solid #B6D1EA;box-shadow:none}

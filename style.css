@@ -93,7 +93,6 @@ dialog h2{text-align:left;font-size:26px}
 .hold{font-weight:500;color:var(--deep)}
 .qr[hidden],[hidden]{display:none!important}
 
-body::before{content:"";position:fixed;inset:0;background:url(watermark.png) center/min(70vw,520px) no-repeat;opacity:.01;pointer-events:none;z-index:50}
 main,.top{position:relative;z-index:1}
 
 .cal{margin:12px 0 4px;max-width:360px}
@@ -210,7 +209,7 @@ ol.steps li.done::after{border-top:2px solid #849fc8}
 /* brand (logo + name) at the top-left of every inner page */
 .top .brand{display:flex;align-items:center;gap:10px;padding:0 4px;margin-right:auto;font:600 24px 'Cormorant Garamond',serif;color:var(--deep);flex:0 0 auto}
 .top .brand:hover{background:none}
-.top .brand img{width:78px;height:78px;display:block}
+.top .brand img{height:56px;width:auto;display:block;margin:6px 0}
 @media(max-width:760px){.top .brand{flex:1 0 100%;margin:0 0 4px;justify-content:flex-start}}
 .top{align-items:center}
 
@@ -238,3 +237,5 @@ ol.steps li.done::after{border-top:2px solid #849fc8}
 body{background:#EAF3FC}
 .btn{background:linear-gradient(180deg,#E2EFFB,#CFE4F6);color:#3B4F73;border:1px solid #fff;box-shadow:0 6px 16px #a9c9e955}
 .btn.alt{background:rgba(255,255,255,.55);color:#3B4F73;border:1px solid #B6D1EA;box-shadow:none}
+
+.top .brand{display:flex;align-items:center;margin-right:auto;padding:0 4px;flex:0 0 auto}.top .brand:hover{background:none}.top .brand img{height:52px;width:auto;display:block}@media(max-width:760px){.top .brand{flex:1 0 100%;margin:0 0 4px}}

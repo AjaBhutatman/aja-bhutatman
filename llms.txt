@@ -1,0 +1,18 @@
+# Aja Bhūtātman
+
+> Tarot, healing and crystal guidance, online and in person. Ancient wisdom, modern clarity.
+
+Aja Bhūtātman offers tarot readings, energy checks, spiritual healing and crystal guidance. Sessions are for reflection and inner support, are not medical, legal or financial advice, and are for adults aged 18 and over.
+
+## Pages
+- [Home](https://ajabhutatman.github.io/ajabhutatman/): overview and ways to begin
+- [About](https://ajabhutatman.github.io/ajabhutatman/about.html): who Aja is and how sessions work
+- [Offerings](https://ajabhutatman.github.io/ajabhutatman/services.html): tarot reading, energy check, spiritual healing, crystal guidance
+- [Book a session](https://ajabhutatman.github.io/ajabhutatman/book.html): booking form
+- [Session guidelines](https://ajabhutatman.github.io/ajabhutatman/guidelines.html): booking, payment and respect
+- [Privacy](https://ajabhutatman.github.io/ajabhutatman/privacy.html)
+- [Terms](https://ajabhutatman.github.io/ajabhutatman/terms.html)
+- [Contact](https://ajabhutatman.github.io/ajabhutatman/contact.html)
+
+## Notes
+The words and artwork on this site are original and are not to be copied or used for AI training.

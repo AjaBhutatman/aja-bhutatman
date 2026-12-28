@@ -24,7 +24,7 @@ wire($('qf'),$('qb'),$('qm'),$('qd'),function(){
   if(n.length<2){$('qn').focus();return 'Please enter your name.'}
   if(!em.test(e)){$('qe').focus();return 'Please enter a valid email address.'}
   if(q.length<5){$('qq').focus();return 'Please write your question.'}
-  return {action:'question',name:n,email:e,question:q,website:$('qw').value};
+  return {action:'question',name:n,email:e,question:q,source:A.source?A.source(($('qs')||{}).value||''):(($('qs')||{}).value||''),website:$('qw').value};
 },{name:'qn',email:'qe',question:'qq'});
 wire($('vf'),$('vb'),$('vm'),$('vd'),function(){
   var n=$('vn').value.trim(),e=$('ve').value.trim(),t=$('vt').value.trim();

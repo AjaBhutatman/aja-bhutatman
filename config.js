@@ -18,7 +18,7 @@ window.AJA={
 (function(){
   try{var p=new URLSearchParams(location.search).get('src');
     if(p){p=p.toLowerCase().replace(/[^a-z0-9 _-]/g,'').slice(0,30);if(p)localStorage.setItem('aja_src',p)}}catch(e){}
-  var A=window.AJA=window.AJA||{};
+  var A=window.AJA=window.AJA||{};A.site='Ice blue';
   A.src=function(){try{return localStorage.getItem('aja_src')||''}catch(e){return ''}};
   A.source=function(chosen){var t=A.src();chosen=(chosen||'').trim();
     if(!t)return chosen;

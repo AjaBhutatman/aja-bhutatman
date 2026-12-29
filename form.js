@@ -272,7 +272,7 @@ if(!validateDetails()||!validateSlots())return;
 if(!checkAlt())return;
 calc();const q=n=>f.elements[n].value.trim(),r=rule(),n=$('phone').value;
 const payload={action:'create',website:q('website'),name:q('Name'),forWhom:forWho(),booker:forWho()==='Someone else'?$('booker').value.trim():q('Name'),theirPhone:forWho()==='Someone else'?$('theirPhone').value.replace(/[\s().-]/g,''):'',theirEmail:forWho()==='Someone else'&&shareWho()==='Yes'?$('theirEmail').value.trim():'',shareThem:forWho()==='Someone else'?shareWho():'',relationship:forWho()==='Someone else'?($('rel').value==='Other'?$('relOther').value.trim():$('rel').value):'',email:$('email').value.trim(),phone:r?'+'+r[1]+' '+n:n,dob:$('dob').value,tob:$('tob').value,pob:$('pob').value,
-signs:SGOUT||[],country:val('Country'),state:val('State'),city:val('City'),area:q('Area'),source:AJA.source?AJA.source(q('Source')):q('Source'),questionArea:selectedIds().includes('tarot')?val('Question area'):'',
+signs:SGOUT||[],country:val('Country'),state:val('State'),city:val('City'),area:q('Area'),site:AJA.site||'',source:AJA.source?AJA.source(q('Source')):q('Source'),questionArea:selectedIds().includes('tarot')?val('Question area'):'',
 cityCheck:f.querySelector('input[name="City"]')?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([val('City'),val('State'),val('Country')].join(', ')):'',
 pdfPermission:true,offlineTermsAgreed:OFFLINE_OK,services:SEL.map(s=>({service:svcOf(s.id).name,mode:s.mode,duration:s.dur,date:s.date,start:s.time,altDate:s.altD,altStart:s.altT,place:s.mode==='Offline'?s.place.trim():''}))};
 SENDING=true;const btn=$('send');btn.disabled=true;btn.textContent='Sending…';$('err').textContent='';

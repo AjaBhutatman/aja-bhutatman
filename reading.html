@@ -89,6 +89,36 @@ h1,h2{font:500 38px/1.1 'Cormorant Garamond',Georgia,serif;text-align:center;mar
 .dc{transition:transform .2s,opacity .35s}.dc.taken{transform:translateY(-26px) scale(.9)}
 @media(max-width:700px){@keyframes spread{0%{opacity:0;transform:translate(calc((3 - var(--i))*34px),24px) rotate(0) scale(.8)}35%{opacity:1;transform:translate(calc((3 - var(--i))*34px),-6px) rotate(calc((var(--i) - 3)*-4deg)) scale(.95)}}}
 @media(prefers-reduced-motion:reduce){.fc,.flip,.sc.pop,.flip.on .ff::after{animation:none!important}.fc.pull{opacity:0}}
+.today{font-weight:500;margin-top:8px}
+
+/* ritual */
+.stagebox{height:430px;position:relative}
+#fan{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d}
+#fan.sway{animation:swayD 6s ease-in-out infinite}
+@keyframes swayD{0%,100%{transform:rotateY(-16deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(2deg) translateY(-10px)}}
+.rc{position:absolute;left:-55px;top:-92px;width:110px;height:184px;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;border-radius:14px;will-change:transform}
+.rc .back{box-shadow:inset 0 0 0 7px rgba(255,255,255,.35),inset 0 0 0 8px rgba(190,160,100,.7),0 2px 5px rgba(40,70,110,.3)}
+.ring{position:absolute;left:50%;top:50%;width:100px;height:100px;margin:-50px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 40px #fff;pointer-events:none}
+.spk{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.95);pointer-events:none}
+@media(max-width:700px){.stagebox{height:380px}.rc{left:-42px;top:-70px;width:84px;height:140px}}
+@media(prefers-reduced-motion:reduce){#fan.sway{animation:none}}
+/* pendulum */
+.pscene{height:400px;position:relative;perspective:900px;margin-top:6px}
+.pscene::before{content:"";position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9a95c);box-shadow:0 0 14px #fff;z-index:2}
+.pbob{position:absolute;top:8px;left:50%;width:0;height:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+.chain{position:absolute;left:-1px;top:0;width:2px;height:190px;background:repeating-linear-gradient(180deg,#c9a95c 0 4px,transparent 4px 7px);filter:drop-shadow(0 0 3px #fff)}
+.crys{position:absolute;left:-28px;top:182px;width:56px;height:104px;clip-path:polygon(28% 0,72% 0,100% 26%,100% 60%,50% 100%,0 60%,0 26%);background:conic-gradient(from 20deg at 50% 45%,#ffffff,#9cc0ee,#e9f2ff,#6f9bd8,#ffffff,#b9d3f5,#ffffff);filter:drop-shadow(0 0 14px rgba(255,255,255,.95))}
+.pans{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:600 64px 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;color:#1f3354;opacity:0;transform:scale(.7);transition:all .8s cubic-bezier(.2,.9,.3,1.2);text-shadow:0 0 24px #fff,0 0 8px #fff}
+.pans.show{opacity:1;transform:none}
+.pkey{text-align:center;font:500 13px Jost,Arial,sans-serif;letter-spacing:.05em;color:#3d5278;margin:2px 0 10px}
+@media(max-width:700px){.pscene{height:360px}.pans{font-size:52px}}
+
+.chain{width:6px!important;left:-3px!important;background:radial-gradient(ellipse 2.1px 3.4px at 50% 50%,transparent 58%,#dfe6f0 64%,#8d96a6 86%,transparent 100%) 0 0/6px 7px repeat-y!important;height:176px!important;filter:drop-shadow(0 1px 2px rgba(30,50,90,.45))!important}
+.pend-end{position:absolute;left:-35px;top:172px;overflow:visible;filter:drop-shadow(0 0 14px rgba(255,255,255,.9)) drop-shadow(0 12px 10px rgba(30,50,90,.35))}
+.pscene::before{background:radial-gradient(circle at 35% 30%,#fff,#9aa3b3)!important}
+.back{background:url(card-back.jpg) center/cover!important;border:2px solid #fff;box-shadow:0 12px 22px rgba(40,70,110,.4)!important}
+.back img,.back small{display:none!important}
+.rc .back{box-shadow:0 2px 5px rgba(40,70,110,.35)!important}
 footer{text-align:center;font-size:13px;color:#2b3f63;padding:10px 20px 40px}
 @media(max-width:700px){.glass{padding:28px 14px}h1,h2{font-size:30px}.stagebox{height:270px}.fc{width:88px;height:146px;margin-left:-52px}.fan{padding-left:52px}#drawn{width:150px;height:248px}.sc{width:92px;height:154px}.slots{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -119,5 +149,5 @@ footer{text-align:center;font-size:13px;color:#2b3f63;padding:10px 20px 40px}
 </section>
 </main>
 <footer>© Aja Bhūtātman · Ancient wisdom, modern clarity<br>Card pictures: Rider–Waite–Smith deck (1909), public domain.<br><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
-<script src="tarot-data.js?v=4"></script><script src="reading.js?v=4"></script>
+<script src="tarot-data.js?v=6"></script><script src="reading.js?v=8"></script>
 <script>setTimeout(function(){if(!window.__ajaRead){var d=document.getElementById('deck');if(d&&!d.children.length)d.innerHTML='<p style="text-align:center;padding:20px">Please refresh this page: close it and open it again.</p>'}},2500)</script></body></html>

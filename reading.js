@@ -18,15 +18,40 @@ function setTopic(t){topic=t;[].forEach.call(document.querySelectorAll('.chip[da
 [].forEach.call(document.querySelectorAll('.chip[data-t]'),function(b){b.addEventListener('click',function(){setTopic(b.dataset.t)})});
 
 /* daily draw */
-var fan=$('fan'),drawn=$('drawn'),drawnRes=$('drawnRes'),dNote=$('dNote');
-function buildFan(){fan.innerHTML='';for(var i=0;i<7;i++){var b=document.createElement('button');b.className='fc';b.type='button';b.setAttribute('aria-label','Draw a card');b.style.setProperty('--i',i);b.style.setProperty('--a',((i-3)*9)+'deg');b.style.setProperty('--y',(Math.abs(i-3)*7)+'px');b.innerHTML=back();b.addEventListener('click',pick);tilt(b);fan.appendChild(b)}fan.classList.remove('picked')}
-function tilt(b){b.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=b.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--rx',(-py*22)+'deg');b.style.setProperty('--ry',(px*26)+'deg')});b.addEventListener('pointerleave',function(){b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')})}
-var picking=false;function pick(ev){if(saved()||picking)return;picking=true;var btn=(ev&&ev.currentTarget)||fan.children[3],i=Math.floor(Math.random()*T.length);save(i);fan.classList.add('picked');btn.classList.add('pull');setTimeout(function(){reveal(i,true);picking=false},820)}
-function reveal(i,anim){var c=T[i];fan.style.display='none';drawn.innerHTML='<div class="flip'+(anim?'':' on')+'"><div class="fl-in">'+back().replace('class="back"','class="back fb"')+face(c).replace('class="face','class="face ff')+'</div></div>';drawn.style.display='block';if(anim){drawn.firstChild.classList.add('enter');setTimeout(function(){drawn.firstChild.classList.add('on')},520)}tilt3(drawn);drawn.dataset.i=i;showDrawn();dNote.textContent=anim?'This is your card of the day. Come back tomorrow for a new one.':'Your card of the day. Come back tomorrow for a new one.'}
+var fan=$('fan'),drawn=$('drawn'),drawnRes=$('drawnRes'),dNote=$('dNote'),stagebox=document.querySelector('.stagebox'),rcs=[],RN=24,state='idle',busy=false;
+var calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function mob(){return window.innerWidth<700}
+function stackT(i){return 'translate3d('+(-i*.5)+'px,'+(-i*.7)+'px,'+(i*1.4)+'px)'}
+function buildRitual(){fan.innerHTML='';fan.style.display='block';fan.className='sway';rcs=[];RN=mob()?22:24;state='idle';busy=false;
+for(var i=0;i<RN;i++){var b=document.createElement('button');b.className='rc';b.type='button';b.setAttribute('aria-label','Card');b.innerHTML=back();b.style.transform=stackT(i);b.addEventListener('click',onCard);b.addEventListener('mouseenter',lift);b.addEventListener('mouseleave',drop);fan.appendChild(b);rcs.push(b)}
+dNote.textContent='Take a breath and hold today in mind. Tap the deck.'}
+function lift(e){if(state!=='fan')return;var c=e.currentTarget;c.style.transform=c.dataset.tf+' translateY(-26px) scale(1.07)';c.style.zIndex=5;c.style.filter='drop-shadow(0 0 18px #fff)'}
+function drop(e){if(state!=='fan')return;var c=e.currentTarget;c.style.transform=c.dataset.tf;c.style.zIndex='';c.style.filter=''}
+function onCard(e){if(busy||saved())return;if(state==='idle')shuffleDeck();else if(state==='fan')pickCard(e.currentTarget)}
+function shuffleDeck(){busy=true;state='shuffle';fan.className='';dNote.textContent='Shuffling…';
+if(calm){fanOut();return}
+function round(){var w=mob()?100:150;rcs.forEach(function(c,i){var d=i%2?1:-1;c.animate([{transform:stackT(i)},{transform:'translate3d('+(d*w)+'px,'+(-30-i*2)+'px,'+(60+i*3)+'px) rotateZ('+(d*9)+'deg) rotateY('+(-d*25)+'deg)',offset:.5},{transform:stackT(i)}],{duration:900,delay:i*26,easing:'cubic-bezier(.4,0,.2,1)'})})}
+round();setTimeout(round,1250);setTimeout(fanOut,2700)}
+function fanOut(){state='opening';var step=mob()?1.9:2.6;
+rcs.forEach(function(c,i){var a=(i-(RN-1)/2)*step,tf='translate3d(0,30px,'+(i*2)+'px) rotateZ('+a+'deg)';c.dataset.a=a;c.dataset.tf=tf;c.style.transformOrigin='50% 230%';c.style.transition='transform 1.1s cubic-bezier(.2,.9,.25,1) '+(calm?0:i*22)+'ms';c.style.transform=tf});
+setTimeout(function(){rcs.forEach(function(c){c.style.transition='transform .25s ease-out,opacity .7s,filter .25s'});state='fan';busy=false;dNote.textContent='Tap the card that calls you.'},calm?200:1100+RN*22+100)}
+function pickCard(c){busy=true;state='pick';var i=Math.floor(Math.random()*T.length);save(i);dNote.textContent='';
+var sr=stagebox.getBoundingClientRect(),r0=c.getBoundingClientRect(),dx=r0.left+r0.width/2-(sr.left+sr.width/2),dy=r0.top+r0.height/2-(sr.top+sr.height/2),a=+c.dataset.a;
+rcs.forEach(function(x){if(x!==c){x.style.opacity=0;x.style.transform=x.dataset.tf+' translateY(130px)'}});c.style.visibility='hidden';
+buildDrawn(i,false);
+if(calm){finishPick();return}
+var an=drawn.animate([{transform:'translate3d('+dx+'px,'+dy+'px,0) rotateZ('+a+'deg) scale(.62)'},{transform:'translate3d(0,-60px,300px) rotateY(380deg) scale(1.15)',offset:.55},{transform:'translate3d(0,0,0) rotateY(720deg) scale(1)'}],{duration:1900,easing:'cubic-bezier(.3,.7,.25,1)'});
+an.onfinish=finishPick}
+function finishPick(){fan.style.display='none';drawn.firstChild.classList.add('on');if(!calm)setTimeout(burst,450);
+setTimeout(function(){showDrawn();dNote.textContent='This is your card of the day. Come back tomorrow for a new one.';busy=false},calm?300:1300)}
+function buildDrawn(i,on){var c=T[i];drawn.innerHTML='<div class="flip'+(on?' on':'')+'"><div class="fl-in">'+back().replace('class="back"','class="back fb"')+face(c).replace('class="face','class="face ff')+'</div></div>';drawn.style.display='block';drawn.dataset.i=i;tilt3(drawn)}
+function burst(){var r=document.createElement('div');r.className='ring';stagebox.appendChild(r);r.animate([{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(6)'}],{duration:1300,easing:'ease-out'}).onfinish=function(){r.remove()};
+for(var j=0;j<40;j++){var s=document.createElement('div');s.className='spk';stagebox.appendChild(s);var a=Math.random()*6.28,d=90+Math.random()*170;s.animate([{transform:'translate(0,0) scale(1.4)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0)',opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(s){return function(){s.remove()}})(s)}}
 function tilt3(el){if(el.__t)return;el.__t=1;el.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||!el.firstChild)return;var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.firstChild.style.setProperty('--rx',(-py*16)+'deg');el.firstChild.style.setProperty('--ry',(px*20)+'deg')});el.addEventListener('pointerleave',function(){if(el.firstChild){el.firstChild.style.setProperty('--rx','0deg');el.firstChild.style.setProperty('--ry','0deg')}})}
-function showDrawn(){var i=drawn.dataset.i;if(i===undefined||i==='')return;var c=T[+i];drawnRes.innerHTML='<h3>'+c.n+'</h3><div class="tags">'+tags(c)+'</div><p>'+txt(c,'general')+'</p><div class="acts"><button class="cta" id="shareBtn" type="button">Share my card</button><a class="cta ghost" href="book.html">Get a personalised reading</a></div>';drawnRes.style.display='block';var sb=$('shareBtn');if(sb)sb.addEventListener('click',function(){shareCard(c,sb)})}
-function dailyView(){var s=saved();if(s){reveal(s.i,false)}else{drawn.dataset.i='';drawn.style.display='none';drawn.innerHTML='';drawnRes.style.display='none';fan.style.display='flex';dNote.textContent='Tap a card to reveal your card of the day.'}}
-buildFan();
+function showDrawn(){var i=drawn.dataset.i;if(i===undefined||i==='')return;var c=T[+i];drawnRes.innerHTML='<h3>'+c.n+'</h3><div class="tags">'+tags(c)+'</div><p>'+(c.m||txt(c,'general'))+'</p>'+(c.t?'<p class="today"><b>Today:</b> '+c.t+'</p>':'')+'<div class="acts"><button class="cta" id="shareBtn" type="button">Share my card</button><a class="cta ghost" href="book.html">Get a personalised reading</a></div>';drawnRes.style.display='block';var sb=$('shareBtn');if(sb)sb.addEventListener('click',function(){shareCard(c,sb)})}
+function reveal(i){fan.style.display='none';buildDrawn(i,true);showDrawn();dNote.textContent='Your card of the day. Come back tomorrow for a new one.'}
+function dailyView(){var s=saved();if(s){reveal(s.i)}else{drawn.dataset.i='';drawn.style.display='none';drawn.innerHTML='';drawnRes.style.display='none';buildRitual()}}
+window.addEventListener('resize',function(){if(state==='idle'&&!saved())buildRitual()});
 
 /* ask the cards */
 var deckEl=$('deck'),N=3,order=[],picks=[];
@@ -39,7 +64,8 @@ function stTxt(){$('stTxt').textContent=picks.length>=N?'Your cards':'Shuffle, t
 function shareCard(c,btn){var old=btn.textContent;btn.textContent='Preparing…';
 var W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
 function ld(u,cors){return new Promise(function(res){var i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=u})}
-Promise.all([ld('hero-bg-ice2.jpg'),ld('logo-mark.png'),ld(IMG+c.f+'.jpg?width=900',true)]).then(function(r){
+var up='https://upload.wikimedia.org/wikipedia/commons/thumb/'+c.h+'/'+c.f+'.jpg/960px-'+c.f+'.jpg';
+Promise.all([ld('hero-bg-ice2.jpg'),ld('logo-mark.png'),ld(up,true).then(function(i){return i||ld(IMG+c.f+'.jpg?width=960',true)})]).then(function(r){
 var bg=r[0],lg=r[1],ci=r[2];
 x.fillStyle='#dbe7f4';x.fillRect(0,0,W,H);
 if(bg){var s=Math.max(W/bg.width,H/bg.height),w=bg.width*s,h=bg.height*s;x.drawImage(bg,(W-w)/2,(H-h)/2,w,h)}
@@ -48,7 +74,7 @@ x.textAlign='center';x.fillStyle='#1f3354';
 if(lg){var lh=170,lw=lg.width*lh/lg.height;x.drawImage(lg,(W-lw)/2,110,lw,lh)}
 x.font='600 54px Georgia,serif';x.fillText('A J A   B H Ū T Ā T M A N',W/2,360);
 x.font='500 34px Arial,sans-serif';x.fillStyle='#34507f';x.fillText('M Y   C A R D   O F   T H E   D A Y',W/2,450);
-var cw=560,ch=Math.round(cw*1.72),cx=(W-cw)/2,cy=520;
+var cw=560,ch=ci?Math.round(cw*ci.height/ci.width):Math.round(cw*1.72),cx=(W-cw)/2,cy=520;
 x.save();x.shadowColor='rgba(255,255,255,.95)';x.shadowBlur=70;x.fillStyle='#f6ecd6';x.fillRect(cx,cy,cw,ch);x.restore();
 if(ci){x.save();x.shadowColor='rgba(30,50,90,.45)';x.shadowBlur=40;x.shadowOffsetY=20;x.drawImage(ci,cx,cy,cw,ch);x.restore()}
 else{x.fillStyle='#6b5a2a';x.font='italic 52px Georgia,serif';x.fillText(c.n,W/2,cy+ch/2)}

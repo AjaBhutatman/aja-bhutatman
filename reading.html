@@ -119,6 +119,7 @@ h1,h2{font:500 38px/1.1 'Cormorant Garamond',Georgia,serif;text-align:center;mar
 .back{background:url(card-back.jpg) center/cover!important;border:2px solid #fff;box-shadow:0 12px 22px rgba(40,70,110,.4)!important}
 .back img,.back small{display:none!important}
 .rc .back{box-shadow:0 2px 5px rgba(40,70,110,.35)!important}
+#q.need{border:2px solid #4f7fae;box-shadow:0 0 18px 4px rgba(120,175,225,.8)}#qmsg{font-size:14px;color:#8a2f3b;margin-top:6px}#qmsg:empty{display:none}.deckwrap.locked .dc{opacity:.45;filter:grayscale(.6)}
 footer{text-align:center;font-size:13px;color:#2b3f63;padding:10px 20px 40px}
 @media(max-width:700px){.glass{padding:28px 14px}h1,h2{font-size:30px}.stagebox{height:270px}.fc{width:88px;height:146px;margin-left:-52px}.fan{padding-left:52px}#drawn{width:150px;height:248px}.sc{width:92px;height:154px}.slots{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -137,10 +138,12 @@ footer{text-align:center;font-size:13px;color:#2b3f63;padding:10px 20px 40px}
 <div class="sub">Write what is on your mind, shuffle the deck and choose your cards. The reading speaks to your question.</div>
 <div class="st"><i>1</i>Your question</div>
 <textarea id="q" rows="2" maxlength="200" placeholder="For example: Will my work situation improve in the next few months?"></textarea>
+<p id="qmsg" aria-live="polite"></p>
 <div class="chips" role="group" aria-label="Choose a topic"><button class="chip" data-t="love" type="button">Love</button><button class="chip" data-t="career" type="button">Career</button><button class="chip on" data-t="general" type="button">General</button></div>
 <div class="st"><i>2</i>How many cards?</div>
 <div class="chips" id="sizes" role="group" aria-label="Number of cards"><button class="chip sz" data-n="1" type="button">1 card<small>quick answer</small></button><button class="chip sz on" data-n="3" type="button">3 cards<small>fuller answer</small></button><button class="chip sz" data-n="5" type="button">5 cards<small>deeper answer</small></button></div>
 <div class="st"><i>3</i><span id="stTxt">Shuffle, then choose 3 cards</span></div>
+<p class="s" id="lockNote">Cards are locked. Type your question to unlock them.</p>
 <div class="deckwrap" id="deck" aria-label="The deck, face down"></div>
 <div class="ctrl"><button class="pill pr" id="shuf" type="button">Shuffle</button><button class="pill" id="rand" type="button">Pick for me</button><button class="pill" id="clr" type="button">Start over</button></div>
 <div class="slots" id="slots"></div>
@@ -149,5 +152,5 @@ footer{text-align:center;font-size:13px;color:#2b3f63;padding:10px 20px 40px}
 </section>
 </main>
 <footer>© Aja Bhūtātman · Ancient wisdom, modern clarity<br>Card pictures: Rider–Waite–Smith deck (1909), public domain.<br><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
-<script src="tarot-data.js?v=6"></script><script src="reading.js?v=8"></script>
+<script src="tarot-data.js?v=6"></script><script src="reading.js?v=9"></script>
 <script>setTimeout(function(){if(!window.__ajaRead){var d=document.getElementById('deck');if(d&&!d.children.length)d.innerHTML='<p style="text-align:center;padding:20px">Please refresh this page: close it and open it again.</p>'}},2500)</script></body></html>

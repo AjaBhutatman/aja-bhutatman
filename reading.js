@@ -1,7 +1,9 @@
 (function(){
 var T=window.TAROT||[],IMG='https://commons.wikimedia.org/wiki/Special:FilePath/',topic='general',cloth=[],KEY='aja_draw_v1';
 function $(i){return document.getElementById(i)}
-function src(c){return IMG+c.f+'.jpg?width=900'}
+function src(c){return IMG+c.f+'.jpg?width=500'}
+var ready={},waiting={};
+function preload(c,done){var u=src(c);if(ready[u]){done&&done();return}if(waiting[u]){done&&waiting[u].push(done);return}waiting[u]=done?[done]:[];var im=new Image(),t=setTimeout(end,8000);function end(){if(ready[u])return;clearTimeout(t);ready[u]=1;waiting[u].forEach(function(f){f()});delete waiting[u]}im.onload=function(){(im.decode?im.decode():Promise.resolve()).then(end,end)};im.onerror=end;im.src=u}
 function txt(c,t){t=t||topic;return t==='love'?c.l:t==='career'?c.c:(c.g||(c.n+' speaks of '+c.k.split(',').slice(0,3).join(',').toLowerCase()+'.'))}
 function first(c){var s=c.k.split(',')[0].trim();return s.charAt(0).toUpperCase()+s.slice(1)}
 function tags(c){return c.k.split(',').slice(0,3).map(function(x){x=x.trim();return '<span>'+x.charAt(0).toUpperCase()+x.slice(1)+'</span>'}).join('')}
@@ -38,27 +40,32 @@ setTimeout(function(){rcs.forEach(function(c){c.style.transition='transform .25s
 function pickCard(c){busy=true;state='pick';var i=Math.floor(Math.random()*T.length);save(i);dNote.textContent='';
 var sr=stagebox.getBoundingClientRect(),r0=c.getBoundingClientRect(),dx=r0.left+r0.width/2-(sr.left+sr.width/2),dy=r0.top+r0.height/2-(sr.top+sr.height/2),a=+c.dataset.a;
 rcs.forEach(function(x){if(x!==c){x.style.opacity=0;x.style.transform=x.dataset.tf+' translateY(130px)'}});c.style.visibility='hidden';
-buildDrawn(i,false);
+buildDrawn(i,false);preload(T[i]);
 if(calm){finishPick();return}
 var an=drawn.animate([{transform:'translate3d('+dx+'px,'+dy+'px,0) rotateZ('+a+'deg) scale(.62)'},{transform:'translate3d(0,-60px,300px) rotateY(380deg) scale(1.15)',offset:.55},{transform:'translate3d(0,0,0) rotateY(720deg) scale(1)'}],{duration:1900,easing:'cubic-bezier(.3,.7,.25,1)'});
 an.onfinish=finishPick}
-function finishPick(){fan.style.display='none';drawn.firstChild.classList.add('on');if(!calm)setTimeout(burst,450);
+function finishPick(){preload(T[+drawn.dataset.i],turnCard)}
+function turnCard(){fan.style.display='none';drawn.firstChild.classList.add('on');if(!calm)setTimeout(burst,450);
 setTimeout(function(){showDrawn();dNote.textContent='This is your card of the day. Come back tomorrow for a new one.';busy=false},calm?300:1300)}
 function buildDrawn(i,on){var c=T[i];drawn.innerHTML='<div class="flip'+(on?' on':'')+'"><div class="fl-in">'+back().replace('class="back"','class="back fb"')+face(c).replace('class="face','class="face ff')+'</div></div>';drawn.style.display='block';drawn.dataset.i=i;tilt3(drawn)}
 function burst(){var r=document.createElement('div');r.className='ring';stagebox.appendChild(r);r.animate([{opacity:1,transform:'scale(.4)'},{opacity:0,transform:'scale(6)'}],{duration:1300,easing:'ease-out'}).onfinish=function(){r.remove()};
 for(var j=0;j<40;j++){var s=document.createElement('div');s.className='spk';stagebox.appendChild(s);var a=Math.random()*6.28,d=90+Math.random()*170;s.animate([{transform:'translate(0,0) scale(1.4)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0)',opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(s){return function(){s.remove()}})(s)}}
 function tilt3(el){if(el.__t)return;el.__t=1;el.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||!el.firstChild)return;var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.firstChild.style.setProperty('--rx',(-py*16)+'deg');el.firstChild.style.setProperty('--ry',(px*20)+'deg')});el.addEventListener('pointerleave',function(){if(el.firstChild){el.firstChild.style.setProperty('--rx','0deg');el.firstChild.style.setProperty('--ry','0deg')}})}
 function showDrawn(){var i=drawn.dataset.i;if(i===undefined||i==='')return;var c=T[+i];drawnRes.innerHTML='<h3>'+c.n+'</h3><div class="tags">'+tags(c)+'</div><p>'+(c.m||txt(c,'general'))+'</p>'+(c.t?'<p class="today"><b>Today:</b> '+c.t+'</p>':'')+'<div class="acts"><button class="cta" id="shareBtn" type="button">Share my card</button><a class="cta ghost" href="book.html">Get a personalised reading</a></div>';drawnRes.style.display='block';var sb=$('shareBtn');if(sb)sb.addEventListener('click',function(){shareCard(c,sb)})}
-function reveal(i){fan.style.display='none';buildDrawn(i,true);showDrawn();dNote.textContent='Your card of the day. Come back tomorrow for a new one.'}
+function reveal(i){preload(T[i],function(){showSaved(i)})}
+function showSaved(i){fan.style.display='none';buildDrawn(i,true);showDrawn();dNote.textContent='Your card of the day. Come back tomorrow for a new one.'}
 function dailyView(){var s=saved();if(s){reveal(s.i)}else{drawn.dataset.i='';drawn.style.display='none';drawn.innerHTML='';drawnRes.style.display='none';buildRitual()}}
 window.addEventListener('resize',function(){if(state==='idle'&&!saved())buildRitual()});
 
 /* ask the cards */
-var deckEl=$('deck'),N=3,order=[],picks=[];
+var deckEl=$('deck'),N=3,order=[],picks=[],shown=0;
+function hasQ(){return !!($('q').value||'').trim()}
+function lockState(){var ok=hasQ();deckEl.classList.toggle('locked',!ok);$('lockNote').hidden=ok;if(ok){$('qmsg').textContent='';$('q').classList.remove('need')}}
+function needQ(){if(hasQ())return false;$('qmsg').textContent='Please type your question first, then draw your cards.';$('q').classList.add('need');$('q').focus({preventScroll:true});$('q').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return true}
 function esc(x){return String(x).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-function shuffle(){order=T.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}picks=[]}
+function shuffle(){order=T.map(function(_,i){return i});for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}picks=[];shown=0}
 function buildDeck(){deckEl.innerHTML='';var rows=window.innerWidth<700?6:3,per=Math.ceil(T.length/rows),k=0;for(var r=0;r<rows;r++){var row=document.createElement('div');row.className='drow';for(var c=0;c<per&&k<T.length;c++,k++){(function(pos){var b=document.createElement('button');b.type='button';b.className='dc';b.dataset.p=pos;b.setAttribute('aria-label','Choose a card');b.innerHTML=back();b.addEventListener('click',function(){choose(pos,b)});row.appendChild(b)})(k)}deckEl.appendChild(row)}}
-var popFrom=-1;function choose(pos,el){if(picks.length>=N||el.classList.contains('taken'))return;el.classList.add('taken');popFrom=picks.length;picks.push(order[pos]);renderCloth()}
+var popFrom=-1;function choose(pos,el){if(needQ()||picks.length>=N||el.classList.contains('taken'))return;el.classList.add('taken');picks.push(order[pos]);preload(T[order[pos]],renderCloth)}
 function stTxt(){$('stTxt').textContent=picks.length>=N?'Your cards':'Shuffle, then choose '+N+(N===1?' card':' cards')+' ('+picks.length+' of '+N+')'}
 
 function shareCard(c,btn){var old=btn.textContent;btn.textContent='Preparing…';
@@ -95,8 +102,8 @@ var FK=[['money',/\b(money|salary|pay|income|debt|loan|finance|financial|invest\
 var FS={money:['Money: spend carefully and avoid risky bets for now.','Money: it looks steady, but track every expense and be patient.','Money: the flow looks healthy; plan and save wisely.'],job:['Work: do not resign or confront anyone in haste; strengthen your base first.','Work: keep learning and keep a record of your results; the timing is not yet clear.','Work: put yourself forward; this is a good time to ask or apply.'],love:['Love: go slowly and speak honestly about your needs.','Love: keep talking; the answer grows with openness.','Love: be open and let warmth lead.'],study:['Study: revise the basics and rest well; avoid last-minute pressure.','Study: steady daily practice will make the difference.','Study: your effort is supported; keep your routine.'],move:['Change or travel: wait and check the details before moving.','Change or travel: possible, but plan it carefully.','Change or travel: the path looks open.'],health:['Wellbeing: slow down, rest and be gentle with yourself. For health concerns, please see a doctor.','Wellbeing: small daily care will help. For health concerns, please see a doctor.','Wellbeing: your energy is lifting; keep your routines. For health concerns, please see a doctor.']};
 function focusOf(q){for(var i=0;i<FK.length;i++){if(FK[i][1].test(q))return FK[i][0]}return ''}
 function yesno(q,lv){if(!q||!/^\s*(will|should|can|could|is|are|do|does|did|shall|would|am)\b/i.test(q))return '';return lv>=3?'Leaning yes.':lv===2?'Not clear yet; it depends on your choices.':'Leaning not yet.'}
-function renderCloth(){var sl=$('slots'),h='';for(var k=0;k<N;k++){var has=k<picks.length;h+='<div class="slot"><div class="sc'+(has?'':' empty')+(has&&popFrom>=0&&k>=popFrom?' pop':'')+'" '+(has&&popFrom>=0&&k>=popFrom?'style="animation-delay:'+((k-popFrom)*180)+'ms"':'')+'>'+(has?face(T[picks[k]]):'<span>'+(k+1)+'</span>')+'</div><div class="pos">Card '+(k+1)+'</div></div>'}sl.innerHTML=h;popFrom=-1;stTxt();
- var out=$('clothRes');if(picks.length<N){out.style.display='none';return}
+function renderCloth(){var sl=$('slots'),h='',n=0;while(n<picks.length&&ready[src(T[picks[n]])])n++;popFrom=n>shown?shown:-1;shown=n;for(var k=0;k<N;k++){var has=k<n;h+='<div class="slot"><div class="sc'+(has?'':' empty')+(has&&popFrom>=0&&k>=popFrom?' pop':'')+'" '+(has&&popFrom>=0&&k>=popFrom?'style="animation-delay:'+((k-popFrom)*180)+'ms"':'')+'>'+(has?face(T[picks[k]]):'<span>'+(k+1)+'</span>')+'</div><div class="pos">Card '+(k+1)+'</div></div>'}sl.innerHTML=h;popFrom=-1;stTxt();
+ var out=$('clothRes');if(n<N){out.style.display='none';return}
  var cs=picks.map(function(i){return T[i]}),sum=0;cs.forEach(function(c){sum+=c.e||0});var avg=sum/N,lv=avg>=1.1?4:avg>=.4?3:avg>-.4?2:avg>-1.1?1:0;
  var LAB=['Challenging: go slowly','Leaning cautious','Mixed','Leaning supportive','Supportive'],
  LEAD=['These cards advise patience. Something needs to be faced or released before things improve.','These cards ask for care. Progress is possible, but it may be slower or need honesty first.','These cards show a mixed picture. The answer depends on the choices you make from here.','These cards lean gently towards yes, with a few things to be mindful of.','These cards lean towards yes. The energy around your question is warm and moving in your favour.'],
@@ -109,11 +116,11 @@ function renderCloth(){var sl=$('slots'),h='';for(var k=0;k<N;k++){var has=k<pic
  var m='';for(var s=0;s<5;s++)m+='<span'+(s<=lv?' class="a"':'')+'></span>';
  var fo=focusOf(q),tier=lv<=1?0:lv===2?1:2,yn=yesno(q,lv);out.innerHTML=qh+(yn?'<div class="yn">Answer: '+yn+'</div>':'')+'<div class="en">'+NAMES[topic]+' energy: '+LAB[lv]+'</div><div class="meter">'+m+'</div><div class="scale"><span>Go slowly</span><span>Mixed</span><span>Supportive</span></div><p>'+TL[topic][lv]+(theme?' '+theme:'')+'</p>'+(fo?'<p class="fo">'+FS[fo][tier]+'</p>':'')+'<ul>'+li+'</ul><p class="sum"><b>Advice for your '+NAMES[topic].toLowerCase()+'.</b> '+ADV[topic][ai]+'</p><a class="cta" href="book.html">Get a personalised reading</a>';out.style.display='block'}
 $('shuf').addEventListener('click',function(){shuffle();deckEl.classList.remove('shuf');void deckEl.offsetWidth;deckEl.classList.add('shuf');buildDeck();renderCloth()});
-$('rand').addEventListener('click',function(){shuffle();buildDeck();popFrom=picks.length;while(picks.length<N){var p=Math.floor(Math.random()*T.length);var el=deckEl.querySelector('.dc[data-p="'+p+'"]');if(el&&!el.classList.contains('taken')){el.classList.add('taken');picks.push(order[p])}}renderCloth()});
+$('rand').addEventListener('click',function(){if(needQ())return;shuffle();buildDeck();while(picks.length<N){var p=Math.floor(Math.random()*T.length);var el=deckEl.querySelector('.dc[data-p="'+p+'"]');if(el&&!el.classList.contains('taken')){el.classList.add('taken');picks.push(order[p])}}picks.forEach(function(i){preload(T[i],renderCloth)})});
 $('clr').addEventListener('click',function(){shuffle();buildDeck();renderCloth()});
 [].forEach.call(document.querySelectorAll('.sz'),function(b){b.addEventListener('click',function(){N=+b.dataset.n;[].forEach.call(document.querySelectorAll('.sz'),function(x){x.classList.toggle('on',x===b)});shuffle();buildDeck();renderCloth()})});
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var t=picks.slice();buildDeck();[].forEach.call(deckEl.querySelectorAll('.dc'),function(e){if(t.indexOf(order[+e.dataset.p])>-1)e.classList.add('taken')})},200)});
 shuffle();buildDeck();renderCloth();
-var qt;$('q').addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(renderCloth,350)});
-setTopic('general');dailyView();window.__ajaRead=1;
+var qt;$('q').addEventListener('input',function(){lockState();clearTimeout(qt);qt=setTimeout(renderCloth,350)});
+lockState();setTopic('general');dailyView();window.__ajaRead=1;
 })();

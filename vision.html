@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Vision Board · Aja Bhūtātman</title><meta name="description" content="Create your own vision board with words and photos, and download it.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon-seal.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,system-ui,sans-serif;color:#2F4468;background:linear-gradient(160deg,#F8F5F2,#CFE4F6 45%,#8FB7D6) fixed;min-height:100vh;text-align:center;padding:14px}
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-size:14px;margin-bottom:14px}.top a{color:#2F4468;text-decoration:none}
+h1{font:500 34px 'Cormorant Garamond',Georgia,serif}
+.sub{font-size:14px;margin:4px 0 12px}
+main{max-width:720px;margin:0 auto}
+.sc{perspective:900px;margin-bottom:16px}
+#bd{position:relative;height:min(130vw,540px);border-radius:22px;border:2px solid #fff;background:radial-gradient(circle at 50% 40%,#fff,#CFE4F6 55%,#8FB7D6);transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 22px 34px #2F446855}
+.n{position:absolute;cursor:grab;touch-action:none;user-select:none;transform-style:preserve-3d}
+.i{padding:11px 13px;max-width:150px;border-radius:14px;border:1.5px solid #fff;background:linear-gradient(135deg,#fffffff2,#ffffff99);box-shadow:0 14px 18px #2F446840;font:italic 500 18px 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere;animation:fl 5s ease-in-out infinite}
+.i img{display:block;width:120px;border-radius:8px;pointer-events:none}
+.st .i{background:none;border:0;box-shadow:none;font-style:normal;font-size:46px;padding:0;text-shadow:0 0 14px #fff}
+@keyframes fl{0%,100%{transform:translateZ(20px) translateY(0) rotateY(-12deg)}50%{transform:translateZ(50px) translateY(-9px) rotateY(12deg)}}
+.del{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:1.5px solid #fff;background:#2F4468;color:#fff;cursor:pointer;z-index:2;transform:translateZ(60px)}
+.sp{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.1}50%{opacity:1;transform:translateY(-18px)}}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+button,.up{font:500 14px Jost,sans-serif;background:#ffffffcc;color:#2F4468;border:1.5px solid #fff;border-radius:30px;padding:10px 15px;cursor:pointer}
+input[type=text]{flex:1;min-width:0;border:1.5px solid #fff;border-radius:30px;padding:10px 16px;font:16px Jost,sans-serif;color:#2F4468}
+button.del{padding:0;font-size:16px;line-height:1;background:#2F4468;color:#fff}
+#dl{background:#2F4468;color:#fff;padding:12px 30px}
+#f{position:absolute;width:1px;height:1px;opacity:0}#f:focus+.up{outline:2px solid #2F4468}
+#m{min-height:20px;font-size:14px}#out img{width:100%;border-radius:16px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.i,.sp{animation:none}}
+</style></head><body><main>
+<nav class="top" aria-label="Main"><a href="index.html">Home</a><a href="services.html">Offerings</a><a href="book.html">Book</a><a href="voices.html">Voices</a><a href="contact.html">Contact</a></nav>
+<h1>My vision board</h1><p class="sub">Add your words and photos, drag them into place, then download. Nothing you add leaves your device.</p>
+<div class="sc"><div id="bd"></div></div>
+<div class="row"><label for="t" hidden>Your word or goal</label><input id="t" type="text" maxlength="60" placeholder="Your word or goal"><button type="button" id="add">Pin</button></div>
+<div class="row"><input id="f" type="file" accept="image/*" multiple><label class="up" for="f">＋ Add photo</label><button type="button" id="ins">✦ Inspire me</button><button type="button" id="stk">☾ Sticker</button><button type="button" id="th">Background</button><button type="button" id="cl">Clear</button></div>
+<button type="button" id="dl">Download my board</button><p id="m" aria-live="polite"></p><div id="out"></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},bd=$('bd'),z=1,ti=0,TH=[['#ffffff','#CFE4F6','#8FB7D6'],['#ffffff','#F8F5F2','#CFE4F6'],['#F8F5F2','#8FB7D6','#2F4468'],['#fffaf0','#f6e6cf','#8FB7D6']];
+function r(a,b){return a+Math.random()*(b-a)}
+for(var k=0;k<18;k++){var p=document.createElement('span');p.className='sp';p.style.left=r(3,95)+'%';p.style.top=r(4,94)+'%';p.style.animationDelay=r(0,3)+'s';bd.appendChild(p)}
+function place(n){n.style.left=r(8,Math.max(10,bd.clientWidth-n.offsetWidth-12))+'px';n.style.top=r(12,Math.max(14,bd.clientHeight-n.offsetHeight-12))+'px'}
+function pin(node,cls){var n=document.createElement('div');n.className='n '+(cls||'');var i=document.createElement('div');i.className='i';i.appendChild(node);i.style.animationDelay=-r(0,5)+'s';var x=document.createElement('button');x.type='button';x.className='del';x.textContent='×';x.setAttribute('aria-label','Remove');x.onclick=function(){n.remove()};x.onpointerdown=function(e){e.stopPropagation()};n.appendChild(i);n.appendChild(x);bd.appendChild(n);place(n);n.style.zIndex=++z;
+var sx,sy,on=false;n.onpointerdown=function(e){e.stopPropagation();on=true;sx=e.clientX-n.offsetLeft;sy=e.clientY-n.offsetTop;n.style.zIndex=++z;n.setPointerCapture(e.pointerId)};
+n.onpointermove=function(e){if(!on)return;n.style.left=Math.max(0,Math.min(bd.clientWidth-n.offsetWidth,e.clientX-sx))+'px';n.style.top=Math.max(0,Math.min(bd.clientHeight-n.offsetHeight,e.clientY-sy))+'px'};
+n.onpointerup=n.onpointercancel=function(){on=false}}
+function word(s,c){pin(document.createTextNode(s),c)}
+var W=['I am at peace','My work shines','I am loved','Abundance flows to me','I trust my path','I am healthy and strong','Joy finds me','I am guided'],wi=0,S=['☾','✦','♥','❀','☀'],si=0;
+$('add').onclick=function(){var v=$('t').value.trim();if(!v){$('m').textContent='Type a word first';return}$('m').textContent='';word(v);$('t').value=''};
+$('t').onkeydown=function(e){if(e.key==='Enter')$('add').click()};
+$('ins').onclick=function(){word(W[wi++%W.length])};
+$('stk').onclick=function(){word(S[si++%S.length],'st')};
+$('f').onchange=function(){[].forEach.call(this.files,function(file){var rd=new FileReader();rd.onload=function(){var im=new Image();im.alt='Your photo';im.onload=function(){pin(im)};im.onerror=function(){$('m').textContent='That photo could not be opened'};im.src=rd.result};rd.readAsDataURL(file)});this.value=''};
+$('th').onclick=function(){var c=TH[++ti%TH.length];bd.style.background='radial-gradient(circle at 50% 40%,'+c[0]+','+c[1]+' 55%,'+c[2]+')'};
+$('cl').onclick=function(){[].slice.call(bd.querySelectorAll('.n')).forEach(function(n){n.remove()});$('out').textContent=''};
+function round(x,a,b,w,h,q){x.beginPath();x.moveTo(a+q,b);x.arcTo(a+w,b,a+w,b+h,q);x.arcTo(a+w,b+h,a,b+h,q);x.arcTo(a,b+h,a,b,q);x.arcTo(a,b,a+w,b,q);x.closePath()}
+$('dl').onclick=function(){var W0=bd.clientWidth,H0=bd.clientHeight,k=1080/W0,cv=document.createElement('canvas');cv.width=1080;cv.height=Math.round(H0*k);var x=cv.getContext('2d');x.scale(k,k);
+var c=TH[ti%TH.length],g=x.createRadialGradient(W0/2,H0*.4,0,W0/2,H0*.4,Math.max(W0,H0)*.75);g.addColorStop(0,c[0]);g.addColorStop(.55,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;x.fillRect(0,0,W0,H0);
+[].slice.call(bd.querySelectorAll('.n')).sort(function(a,b){return a.style.zIndex-b.style.zIndex}).forEach(function(n){var i=n.firstChild,a=n.offsetLeft,b=n.offsetTop,w=i.offsetWidth,h=i.offsetHeight,im=i.querySelector('img'),st=n.classList.contains('st');
+if(!st){x.save();x.shadowColor='rgba(40,50,90,.3)';x.shadowBlur=18*k;x.shadowOffsetY=10*k;x.fillStyle='rgba(255,255,255,.93)';round(x,a,b,w,h,14);x.fill();x.restore()}
+x.fillStyle='#2F4468';x.textBaseline='middle';
+if(im){x.drawImage(im,a+(w-im.offsetWidth)/2,b+(h-im.offsetHeight)/2,im.offsetWidth,im.offsetHeight)}
+else if(st){x.textAlign='center';x.font='46px serif';x.fillText(i.textContent,a+w/2,b+h/2)}
+else{x.textAlign='left';x.font="italic 500 18px 'Cormorant Garamond',Georgia,serif";var lines=[],line='';i.textContent.split(/\s+/).forEach(function(wd){var t=line?line+' '+wd:wd;if(x.measureText(t).width<=w-26){line=t;return}if(line)lines.push(line);line='';for(var q=0;q<wd.length;q++){if(x.measureText(line+wd[q]).width>w-26){lines.push(line);line=''}line+=wd[q]}});lines.push(line);var lh=Math.min(23,(h-10)/lines.length);lines.forEach(function(l,j){x.fillText(l,a+13,b+h/2+(j-(lines.length-1)/2)*lh)})}});
+var url=cv.toDataURL('image/png'),a=document.createElement('a');a.href=url;a.download='my-vision-board.png';document.body.appendChild(a);a.click();a.remove();
+$('out').innerHTML='';var p=new Image();p.alt='Your finished vision board';p.src=url;$('out').appendChild(p);$('m').textContent='If it did not download, press and hold the picture below to save it.'};
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+bd.onpointermove=function(e){if(still||e.pointerType==='touch')return;var b=bd.parentNode.getBoundingClientRect();bd.style.transform='rotateY('+(((e.clientX-b.left)/b.width-.5)*14)+'deg) rotateX('+((.5-(e.clientY-b.top)/b.height)*12)+'deg)'};
+bd.onpointerleave=function(){bd.style.transform=''};
+word('I am at peace');word('☾','st');
+})();
+</script></body></html>

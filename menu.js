@@ -74,3 +74,6 @@ document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.tar
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+
+/* Vision Board link in the menus */
+(function(){function go(){[].forEach.call(document.querySelectorAll('header.top,header.hd nav,nav.menu,#nv,.gnav nav,nav[aria-label="Main"],.md'),function(n){if(n.querySelector('a[href="vision.html"]'))return;var c=n.querySelector('a[href="contact.html"]');if(!c||c.parentNode!==n)return;var a=document.createElement('a');a.href='vision.html';a.textContent='Vision Board';a.className=c.className;n.insertBefore(a,c)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
